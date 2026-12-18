@@ -3,296 +3,873 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f2">
-  <meta name="description" content="Willkommen bei der Gesellschaft der Ritter des St. Georgs-Ordens.">
-  <title>Willkommen | St. Georgs-Orden</title>
+  <meta name="theme-color" content="#1b1b1b">
+  <meta name="description" content="Das Website-Backup des St. Georgs-Ordens ist der Ausgangspunkt für einen modernen digitalen Auftritt. Entwickelt mit Zewas Digital.">
+  <title>Website für den St. Georgs-Orden | Zewas Digital</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #171916;
-      --muted: #656a62;
-      --paper: #f6f7f2;
-      --white: #fff;
-      --accent: #c9ef5b;
-      --line: #e3e6dc;
-      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      color-scheme: dark;
+      --ink: #f6f6f6;
+      --muted: #b7b7b7;
+      --background: #1b1b1b;
+      --panel: #242424;
+      --accent: #fab505;
+      --line: rgb(255 255 255 / 14%);
+      --font: Poppins, "Avenir Next", Avenir, Arial, sans-serif;
+      font-family: var(--font);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      min-height: 100vh;
       margin: 0;
       color: var(--ink);
-      background: var(--paper);
+      background: var(--background);
+      font-family: var(--font);
     }
 
     a {
       color: inherit;
     }
 
-    .page {
-      display: flex;
-      min-height: 100vh;
-      flex-direction: column;
-      overflow: hidden;
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
     }
 
-    .topbar,
-    .footer {
-      width: min(100% - 64px, 1240px);
+    .wrap {
+      width: min(100% - 72px, 1280px);
       margin-inline: auto;
     }
 
     .topbar {
+      position: relative;
+      z-index: 2;
       display: flex;
+      min-height: 88px;
       align-items: center;
       justify-content: space-between;
-      padding-block: 27px;
       border-bottom: 1px solid var(--line);
     }
 
-    .wordmark {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      font-size: 14px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
+      color: var(--ink);
       text-decoration: none;
     }
 
-    .mark {
-      display: grid;
-      width: 34px;
+    .brand-mark {
+      width: 43px;
       height: 34px;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--accent);
-      font-size: 16px;
-      font-weight: 800;
+      flex: 0 0 auto;
     }
 
-    .top-link {
-      font-size: 13px;
+    .brand-name {
+      font-size: 15px;
       font-weight: 650;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
+      letter-spacing: 0.02em;
+      line-height: 1;
     }
 
-    main {
-      display: grid;
-      width: min(100% - 64px, 1240px);
-      flex: 1;
-      grid-template-columns: minmax(0, 1.15fr) minmax(310px, 0.85fr);
+    .brand-name span {
+      margin-left: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+    }
+
+    .nav {
+      display: flex;
       align-items: center;
-      gap: clamp(48px, 8vw, 128px);
-      margin: 0 auto;
-      padding-block: clamp(64px, 10vh, 118px);
+      gap: clamp(20px, 3.2vw, 46px);
+    }
+
+    .nav a {
+      color: #e6e6e6;
+      font-size: 13px;
+      font-weight: 450;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav .nav-contact {
+      padding: 11px 17px;
+      border: 1px solid rgb(255 255 255 / 55%);
+      border-radius: 3px;
+    }
+
+    .nav .nav-contact:hover {
+      border-color: var(--accent);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(760px, calc(100svh - 88px));
+      grid-template-columns: minmax(0, 1.1fr) minmax(330px, 0.8fr);
+      align-items: center;
+      gap: clamp(52px, 8vw, 120px);
+      padding-block: clamp(80px, 11vh, 132px);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 4%;
+      right: 0;
+      width: min(68vw, 850px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(250 181 5 / 12%), rgb(250 181 5 / 3%) 40%, transparent 70%);
+      content: "";
+      pointer-events: none;
     }
 
     .eyebrow {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 750;
-      letter-spacing: 0.14em;
+      gap: 12px;
+      margin: 0 0 25px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      line-height: 1.6;
       text-transform: uppercase;
     }
 
     .eyebrow::before {
-      width: 22px;
+      width: 26px;
       height: 2px;
-      background: var(--ink);
+      flex: 0 0 auto;
+      background: var(--accent);
       content: "";
     }
 
     h1 {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0;
-      font-size: clamp(58px, 8.6vw, 112px);
-      font-weight: 760;
-      letter-spacing: -0.085em;
-      line-height: 0.93;
+      font-size: clamp(54px, 6.8vw, 94px);
+      font-weight: 650;
+      letter-spacing: -0.075em;
+      line-height: 1.04;
     }
 
     h1 span {
-      position: relative;
-      z-index: 0;
-      white-space: nowrap;
+      color: var(--accent);
     }
 
-    h1 span::after {
-      position: absolute;
-      z-index: -1;
-      right: -0.04em;
-      bottom: 0.04em;
-      left: -0.02em;
-      height: 0.34em;
-      background: var(--accent);
-      content: "";
-      transform: rotate(-1.5deg);
+    .hero-copy {
+      max-width: 590px;
+      margin: 26px 0 32px;
+      color: #d0d0d0;
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height: 1.8;
     }
 
-    .intro {
-      max-width: 510px;
-      margin: 30px 0 34px;
-      color: #4c514a;
-      font-size: clamp(16px, 1.7vw, 19px);
-      line-height: 1.7;
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 13px;
     }
 
-    .cta {
+    .button {
       display: inline-flex;
-      min-height: 58px;
+      min-height: 52px;
       align-items: center;
       justify-content: center;
-      gap: 26px;
-      padding: 0 23px;
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      color: var(--white);
-      background: var(--ink);
-      font-size: 14px;
-      font-weight: 700;
+      gap: 18px;
+      padding: 0 19px;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      color: #171717;
+      background: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
       text-decoration: none;
-      transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+      transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
     }
 
-    .cta:hover {
-      color: var(--ink);
-      background: var(--accent);
+    .button:hover {
+      color: var(--accent);
+      background: transparent;
       transform: translateY(-2px);
     }
 
-    .cta:focus-visible,
-    a:focus-visible {
-      outline: 3px solid #536e13;
-      outline-offset: 4px;
+    .button svg {
+      width: 16px;
+      height: 16px;
     }
 
-    .cta svg {
-      width: 17px;
-      height: 17px;
+    .button-secondary {
+      border-color: rgb(255 255 255 / 36%);
+      color: var(--ink);
+      background: transparent;
     }
 
-    .contact-card {
+    .button-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .site-preview {
       position: relative;
-      padding: clamp(30px, 4vw, 48px);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--white);
-      box-shadow: 0 22px 70px rgb(23 25 22 / 6%);
+      padding: 0 0 24px 24px;
     }
 
-    .contact-card::before {
-      position: absolute;
-      top: -14px;
-      right: 28px;
-      width: 52px;
-      height: 28px;
+    .preview-window {
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 5px;
+      background: #f5f4ef;
+      box-shadow: 0 30px 90px rgb(0 0 0 / 42%);
+      transform: rotate(1.5deg);
+    }
+
+    .preview-bar {
+      display: flex;
+      height: 36px;
+      align-items: center;
+      gap: 6px;
+      padding-inline: 13px;
+      background: #e7e7e5;
+    }
+
+    .preview-bar i {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--accent);
-      content: "";
-      transform: rotate(-12deg);
+      background: #babbb9;
     }
 
-    .contact-label {
-      margin: 0 0 28px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 750;
-      letter-spacing: 0.13em;
+    .preview-address {
+      width: 53%;
+      margin-inline: auto;
+      padding: 4px 12px;
+      border-radius: 3px;
+      color: #666;
+      background: #f7f7f6;
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+      text-align: center;
+    }
+
+    .preview-content {
+      min-height: 280px;
+      padding: clamp(24px, 3vw, 40px);
+      color: #252525;
+      background:
+        linear-gradient(135deg, rgb(255 255 255 / 96%), rgb(242 239 226 / 96%)),
+        #f7f5eb;
+    }
+
+    .preview-content img {
+      display: block;
+      width: min(100%, 370px);
+      height: auto;
+      margin: 0 auto 25px;
+      object-fit: contain;
+    }
+
+    .preview-content p {
+      margin: 0 0 10px;
+      color: #766b3b;
+      font-size: 9px;
+      font-weight: 650;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    .contact-card h2 {
-      margin: 0 0 7px;
-      font-size: clamp(25px, 3vw, 32px);
-      letter-spacing: -0.055em;
+    .preview-content h2 {
+      max-width: 360px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 2.4vw, 31px);
+      font-weight: 500;
+      line-height: 1.2;
     }
 
-    .role {
-      margin: 0 0 27px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .contact-item {
+    .preview-note {
+      position: absolute;
+      right: -15px;
+      bottom: 0;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-block: 16px;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 3px;
+      color: var(--ink);
+      background: #292929;
+      box-shadow: 0 12px 36px rgb(0 0 0 / 30%);
+      font-size: 11px;
+      font-weight: 550;
+    }
+
+    .preview-note::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+
+    .references {
+      padding-block: clamp(72px, 9vw, 112px);
+      color: #1b1b1b;
+      background: #f5f5f3;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 38px;
+    }
+
+    .section-kicker {
+      margin: 0 0 12px;
+      color: #9c7000;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2,
+    .services h2,
+    .contact h2 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 600;
+      letter-spacing: -0.06em;
+      line-height: 1.12;
+    }
+
+    .section-intro {
+      max-width: 420px;
+      margin: 0;
+      color: #5c5c5c;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .all-references {
+      flex: 0 0 auto;
+      color: #1b1b1b;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration-color: #9c7000;
+      text-underline-offset: 5px;
+    }
+
+    .reference-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .reference-card {
+      overflow: hidden;
+      border: 1px solid #e1e1de;
+      border-radius: 4px;
+      background: #fff;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .reference-card:hover {
+      box-shadow: 0 18px 40px rgb(0 0 0 / 10%);
+      transform: translateY(-4px);
+    }
+
+    .reference-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.6;
+      overflow: hidden;
+      background: #d5d4ce;
+    }
+
+    .reference-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 250ms ease;
+    }
+
+    .reference-card:hover .reference-image img {
+      transform: scale(1.035);
+    }
+
+    .reference-body {
+      padding: 22px 22px 24px;
+    }
+
+    .reference-type {
+      margin: 0 0 10px;
+      color: #9c7000;
+      font-size: 9px;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .reference-body h3 {
+      margin: 0 0 9px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+
+    .reference-body p:not(.reference-type) {
+      min-height: 48px;
+      margin: 0 0 18px;
+      color: #626262;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .reference-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #1b1b1b;
+      font-size: 11px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .reference-link span {
+      color: #a87900;
+      font-size: 17px;
+      transition: transform 160ms ease;
+    }
+
+    .reference-link:hover span {
+      transform: translateX(4px);
+    }
+
+    .services {
+      padding-block: clamp(76px, 9vw, 116px);
+      background:
+        radial-gradient(ellipse at 10% 100%, rgb(250 181 5 / 8%), transparent 34rem),
+        var(--background);
+    }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(48px, 9vw, 130px);
+      align-items: start;
+    }
+
+    .services .section-kicker {
+      color: var(--accent);
+    }
+
+    .services h2 {
+      max-width: 510px;
+    }
+
+    .services-copy {
+      margin: 20px 0 25px;
+      color: #c5c5c5;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .service-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 24px;
+    }
+
+    .service-point {
+      padding: 18px 0;
       border-top: 1px solid var(--line);
     }
 
-    .contact-item span {
-      color: var(--muted);
-      font-size: 12px;
+    .service-point h3 {
+      margin: 0 0 7px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 550;
     }
 
-    .contact-item a,
-    .contact-item strong {
-      width: fit-content;
-      font-size: 14px;
-      font-weight: 650;
-      overflow-wrap: anywhere;
-      text-decoration-thickness: 1px;
+    .service-point p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .service-point a {
+      color: var(--accent);
+      text-decoration-color: rgb(250 181 5 / 60%);
+      text-underline-offset: 3px;
+    }
+
+    .contact {
+      padding-block: clamp(64px, 8vw, 96px);
+      color: #1b1b1b;
+      background: var(--accent);
+    }
+
+    .contact-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .contact .section-kicker {
+      color: #3a2a00;
+    }
+
+    .contact h2 {
+      max-width: 700px;
+    }
+
+    .contact-copy {
+      margin: 14px 0 0;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .contact .button {
+      border-color: #1b1b1b;
+      color: #fff;
+      background: #1b1b1b;
+    }
+
+    .contact .button:hover {
+      color: #1b1b1b;
+      background: transparent;
+    }
+
+    .contact-email {
+      color: #27200d;
+      font-size: 11px;
       text-underline-offset: 3px;
     }
 
     .footer {
+      border-top: 1px solid var(--line);
+      background: #151515;
+      color: var(--muted);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(150px, 0.7fr) minmax(210px, 0.9fr);
+      gap: clamp(36px, 7vw, 100px);
+      padding-block: 54px 46px;
+    }
+
+    .footer-about {
+      max-width: 330px;
+    }
+
+    .footer-about p {
+      margin: 20px 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .footer-column {
       display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 11px;
+      font-style: normal;
+    }
+
+    .footer-title {
+      margin: 0 0 9px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .footer-column p {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .footer-column a,
+    .footer-about > a:last-child {
+      color: #d3d3d3;
+      font-size: 11px;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-brand .brand-mark {
+      width: 35px;
+      height: 27px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-bottom-inner {
+      display: flex;
+      min-height: 62px;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding-block: 22px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
+      font-size: 10px;
     }
 
-    .footer p {
+    .footer-bottom-inner p {
       margin: 0;
     }
 
-    .legal {
+    .footer-socials,
+    .footer-legal {
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 18px;
     }
 
-    .legal a {
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
+    .footer-socials a,
+    .footer-legal a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 160ms ease;
     }
 
-    @media (max-width: 760px) {
-      .topbar,
-      .footer,
-      main {
-        width: min(100% - 40px, 560px);
-      }
+    .footer-column a:hover,
+    .footer-about > a:last-child:hover,
+    .footer-socials a:hover,
+    .footer-legal a:hover {
+      color: var(--accent);
+    }
 
-      main {
-        grid-template-columns: 1fr;
-        gap: 58px;
-        padding-block: 68px;
+    @media (max-width: 900px) {
+      .hero {
+        min-height: unset;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+        gap: 42px;
       }
 
       h1 {
-        font-size: clamp(44px, 13vw, 94px);
+        font-size: clamp(50px, 6.5vw, 72px);
       }
 
-      .footer {
+      .reference-grid {
+        gap: 14px;
+      }
+
+      .reference-body {
+        padding: 18px 16px 20px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        width: min(100% - 40px, 560px);
+      }
+
+      .topbar {
+        min-height: 76px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-block: 13px;
+      }
+
+      .brand-mark {
+        width: 36px;
+      }
+
+      .brand-name {
+        font-size: 13px;
+      }
+
+      .nav {
+        gap: 15px;
+      }
+
+      .nav a {
+        font-size: 11px;
+      }
+
+      .nav .nav-contact {
+        padding: 8px 11px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 54px;
+        padding-block: 65px 76px;
+      }
+
+      .preview-note {
+        right: 0;
+      }
+
+      h1 {
+        font-size: clamp(48px, 11vw, 72px);
+      }
+
+      .hero-copy {
+        font-size: 15px;
+      }
+
+      .site-preview {
+        width: min(100% - 10px, 480px);
+        margin-inline: auto;
+      }
+
+      .preview-content {
+        min-height: 240px;
+      }
+
+      .section-heading {
         align-items: flex-start;
         flex-direction: column;
-        gap: 16px;
+        gap: 18px;
+      }
+
+      .reference-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .reference-image {
+        aspect-ratio: 1.75;
+      }
+
+      .reference-body p:not(.reference-type) {
+        min-height: 0;
+      }
+
+      .services-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .contact-layout {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        padding-block: 42px 34px;
+      }
+
+      .footer-about {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom-inner {
+        min-height: 0;
+        flex-wrap: wrap;
+        padding-block: 18px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-name span {
+        margin-left: 3px;
+        font-size: 8px;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .nav .nav-contact {
+        padding-inline: 9px;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.11em;
+      }
+
+      .actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .service-points {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-about {
+        grid-column: auto;
+      }
+
+      .footer-bottom-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
       }
     }
 
@@ -307,53 +884,199 @@
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
-      <a class="wordmark" href="https://www.georgsorden.eu/de/index.html" aria-label="St. Georgs-Orden – Startseite">
-        <span class="mark" aria-hidden="true">G</span>
-        <span>St. Georgs-Orden</span>
-      </a>
-      <a class="top-link" href="https://www.georgsorden.eu/de/index.html">Zur Ordens-Website</a>
-    </header>
+  <header class="topbar wrap">
+    <a class="brand" href="https://www.zewas-digital.com/" aria-label="Zewas Digital">
+      <span class="brand-name">ZEWAS DIGITAL</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="https://www.zewas-digital.com/referenzen">Referenzen</a>
+      <a href="https://www.zewas-digital.com/services">Services</a>
+      <a class="nav-contact" href="https://www.zewas-digital.com/kontakt">Kontakt</a>
+    </nav>
+  </header>
 
-    <main>
-      <section aria-labelledby="welcome-title">
-        <p class="eyebrow">Gesellschaft der Ritter des St. Georgs-Ordens</p>
-        <h1 id="welcome-title">Herzlich<br><span>willkommen.</span></h1>
-        <p class="intro">
-          Schön, dass Sie hier sind. Entdecken Sie den St. Georgs-Orden,
-          seine Geschichte und sein Engagement für ein geeintes Europa.
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-text">
+        
+        <h1 id="hero-title">Ein neuer Webauftritt.</h1>
+        <p class="hero-copy">
+          Die Basis für eine neue Website bildet der bisherige Auftritt. Damit die bestehenden Inhalte auch zukünftig verfügbar sind, wurde ein vollständiges Backup gemacht. 
         </p>
-        <a class="cta" href="./www.georgsorden.eu/de/index.html">
-          <span>Zur Ordens-Website</span>
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <div class="actions">
+          <a class="button" href="./www.georgsorden.eu/de/index.html">
+            <span>Hier geht es zum Website-Backup!</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="button button-secondary" href="#kontakt">Weitere Schritte besprechen</a>
+        </div>
+      </div>
+
+      <a class="site-preview" href="./www.georgsorden.eu/de/index.html" aria-label="Vollständiges Website-Backup des St. Georgs-Ordens ansehen">
+        <div class="preview-window">
+          <div class="preview-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="preview-address">www.georgsorden.eu</span>
+          </div>
+          <div class="preview-content">
+            <img src="./www.georgsorden.eu/wp-content/uploads/2021/04/Logo_SGO_HeaderBIG.png" alt="St. Georgs-Orden – Ein europäischer Orden des Hauses Habsburg-Lothringen">
+            <p>Website-Backup</p>
+            <h2>Ein europäischer Orden des Hauses Habsburg-Lothringen</h2>
+          </div>
+        </div>
+        <span class="preview-note">Vollständiges Backup verfügbar</span>
+      </a>
+    </section>
+
+    <section class="references" id="referenzen" aria-labelledby="references-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Ausgewählte Referenzen</p>
+            <h2 id="references-title">Websites mit Wirkung.</h2>
+          </div>
+          <a class="all-references" href="https://www.zewas-digital.com/referenzen">Alle Referenzen ansehen&nbsp; ↗</a>
+        </div>
+
+        <div class="reference-grid">
+          <article class="reference-card">
+            <a class="reference-image" href="https://www.zewas-digital.com/referenz/holzbauarchitektur" target="_blank" rel="noopener" aria-label="Referenz Holzbau Austria ansehen">
+              <img src="https://www.zewas-digital.com/_next/image?url=https%3A%2F%2Fwww.zewas-digital.com%2Fapi%2Fmedia%2Ffile%2FScreenshot_Website_Holrzbau.png%3F2026-01-09T12%253A40%253A28.536Z&amp;w=1200&amp;q=80" alt="Screenshot der Website von Holzbau Austria" loading="lazy">
+            </a>
+            <div class="reference-body">
+              <p class="reference-type">Interessensvertretung · Onlineshop</p>
+              <h3>Holzbau Austria</h3>
+              <p>Eine Plattform für Architekturprojekte, Wissen und integrierten Ticketverkauf.</p>
+              <a class="reference-link" href="https://www.zewas-digital.com/referenz/holzbauarchitektur" target="_blank" rel="noopener">Projekt ansehen <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="reference-card">
+            <a class="reference-image" href="https://www.zewas-digital.com/referenz/austria-lustenau" target="_blank" rel="noopener" aria-label="Referenz SC Austria Lustenau ansehen">
+              <img src="https://www.zewas-digital.com/_next/image?url=https%3A%2F%2Fwww.zewas-digital.com%2Fapi%2Fmedia%2Ffile%2FNordtribA%25CC%2583%25C2%25BCne.jpg%3F2026-01-09T10%253A15%253A11.075Z&amp;w=1200&amp;q=80" alt="Nordtribüne des SC Austria Lustenau" loading="lazy">
+            </a>
+            <div class="reference-body">
+              <p class="reference-type">Verein · Sport</p>
+              <h3>SC Austria Lustenau</h3>
+              <p>Technische Umsetzung einer Vereinswebsite mit Live-Tabelle und aktuellen Spielständen.</p>
+              <a class="reference-link" href="https://www.zewas-digital.com/referenz/austria-lustenau" target="_blank" rel="noopener">Projekt ansehen <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="reference-card">
+            <a class="reference-image" href="https://www.zewas-digital.com/referenz/vertic-greens" target="_blank" rel="noopener" aria-label="Referenz Vertic Greens ansehen">
+              <img src="https://www.zewas-digital.com/_next/image?url=https%3A%2F%2Fwww.zewas-digital.com%2Fapi%2Fmedia%2Ffile%2FVertic%2520Greens%2520Hero.webp%3F2026-06-24T12%253A21%253A10.581Z&amp;w=1200&amp;q=80" alt="Vertikale Hydrokulturfarm von Vertic Greens" loading="lazy">
+            </a>
+            <div class="reference-body">
+              <p class="reference-type">Industrie · Mehrsprachigkeit</p>
+              <h3>Vertic Greens</h3>
+              <p>Eine mehrsprachige Website, die komplexe Vertical-Farming-Technologie interaktiv erklärt.</p>
+              <a class="reference-link" href="https://www.zewas-digital.com/referenz/vertic-greens" target="_blank" rel="noopener">Projekt ansehen <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" aria-labelledby="services-title">
+      <div class="services-layout wrap">
+        <div>
+          <p class="section-kicker">Vom Backup zum neuen Auftritt</p>
+          <h2 id="services-title">Eine Website, die für den Orden arbeitet.</h2>
+          <p class="services-copy">
+            Das vorhandene Backup zeigt, wie viel Wissen und Geschichte bereits vorhanden ist.
+            Gemeinsam kann daraus eine moderne Website werden, die Inhalte ordnet, Vertrauen schafft
+            und vom Orden einfach weitergepflegt werden kann.
+          </p>
+          <a class="button" href="https://www.zewas-digital.com/service/websites" target="_blank" rel="noopener">
+            <span>Unsere Services entdecken</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <div class="service-points" style="align-self: center;">
+          <div class="service-point">
+            <h3>Klare Struktur</h3>
+            <p>Geschichte, Aktivitäten und Angebote so ordnen, dass Besucher schnell finden, was sie suchen.</p>
+          </div>
+          <div class="service-point">
+            <h3>Ein zeitgemäßer Auftritt</h3>
+            <p>Ein eigenständiges Design, das Tradition respektiert und auf allen Geräten funktioniert.</p>
+          </div>
+          <div class="service-point">
+            <h3>Einfach pflegbar</h3>
+            <p>Inhalte unkompliziert aktualisieren – ohne für jede Änderung Unterstützung zu benötigen.</p>
+          </div>
+          <div class="service-point">
+            <h3>Bessere Sichtbarkeit</h3>
+            <p>Mit GEO-Optimierung wird der Orden online besser auffindbar. <a href="https://www.zewas-digital.com/blog/geo-optimierung-lokale-unternehmen" target="_blank" rel="noopener">Mehr zur GEO-Optimierung</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt" aria-labelledby="contact-title">
+      <div class="contact-layout wrap">
+        <div>
+          <p class="section-kicker">Der nächste Schritt</p>
+          <h2 id="contact-title">Lassen Sie uns über den neuen Webauftritt sprechen.</h2>
+          <p class="contact-copy">Marcel Simma · Zewas Digital</p>
+        </div>
+        <div class="contact-actions">
+          <a class="button" href="mailto:marcel.simma@zewas-digital.com?subject=Website-Projekt%20St.%20Georgs-Orden">
+            Projektgespräch anfragen <span aria-hidden="true">→</span>
+          </a>
+          <a class="contact-email" href="mailto:marcel.simma@zewas-digital.com">marcel.simma@zewas-digital.com</a>
+          <a class="contact-email" href="tel:+43720272019">Telefon Zewas Digital: +43 720 272019</a>
+          <a class="contact-email" href="https://www.zewas-digital.com/kontakt" target="_blank" rel="noopener">Oder über die Zewas-Kontaktseite</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main wrap">
+      <section class="footer-about" aria-label="Über Zewas Digital">
+        <a class="footer-brand" href="https://www.zewas-digital.com/">
+          <span>ZEWAS DIGITAL</span>
         </a>
+        <p>Digitale Auftritte und individuelle Software – vom ersten Konzept bis zur fertigen Umsetzung.</p>
+        <a href="https://www.zewas-digital.com/ueber-uns" target="_blank" rel="noopener">Zewas Digital kennenlernen&nbsp; →</a>
       </section>
 
-      <aside class="contact-card" aria-labelledby="contact-title">
-        <p class="contact-label">Ihr Ansprechpartner</p>
-        <h2 id="contact-title">Marcel Simma</h2>
-        <p class="role">Zewas Digital</p>
-        <div class="contact-item">
-          <span>E-Mail</span>
-          <a href="mailto:marcel.simma@zewas-digital.com">marcel.simma@zewas-digital.com</a>
-        </div>
-        <div class="contact-item">
-          <span>Telefon · Zewas Digital</span>
-          <a href="tel:+43720272019">+43 720 272019</a>
-        </div>
-      </aside>
-    </main>
-
-    <footer class="footer">
-      <p>© St. Georgs-Orden</p>
-      <nav class="legal" aria-label="Rechtliche Informationen">
-        <a href="https://www.zewas-digital.com/impressum">Impressum</a>
-        <a href="https://www.zewas-digital.com/datenschutz">Datenschutz</a>
+      <nav class="footer-column" aria-label="Zewas Digital entdecken">
+        <h2 class="footer-title">Entdecken</h2>
+        <a href="https://www.zewas-digital.com/referenzen" target="_blank" rel="noopener">Referenzen</a>
+        <a href="https://www.zewas-digital.com/services" target="_blank" rel="noopener">Services</a>
+        <a href="https://www.zewas-digital.com/service/websites" target="_blank" rel="noopener">Websites</a>
+        <a href="https://www.zewas-digital.com/blog/geo-optimierung-lokale-unternehmen" target="_blank" rel="noopener">GEO-Optimierung</a>
       </nav>
-    </footer>
-  </div>
+
+      <address class="footer-column">
+        <h2 class="footer-title">Kontakt</h2>
+        <p>Zewas GmbH<br>Gerbe 525<br>6863 Egg, Österreich</p>
+        <a href="mailto:office@zewas.at">office@zewas.at</a>
+        <a href="tel:+43720272019">+43 720 272019</a>
+      </address>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner wrap">
+        <p>© Zewas GmbH</p>
+        <nav class="footer-socials" aria-label="Social Media">
+          <a href="https://www.instagram.com/zewas.digital/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/company/31410950" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.facebook.com/zewasdigital" target="_blank" rel="noopener">Facebook</a>
+        </nav>
+        <nav class="footer-legal" aria-label="Rechtliches">
+          <a href="https://www.zewas-digital.com/impressum" target="_blank" rel="noopener">Impressum</a>
+          <a href="https://www.zewas-digital.com/datenschutz" target="_blank" rel="noopener">Datenschutz</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
