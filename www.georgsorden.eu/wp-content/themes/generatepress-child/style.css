@@ -1,0 +1,13 @@
+/*
+Theme Name:   GeneratePress Child
+Theme URI:    https://generatepress.com
+Description:  Child Theme für GeneratePress (St. Georgs-Orden). Enthält die bisher direkt im Parent Theme vorgenommenen Anpassungen.
+Author:       Sol4
+Author URI:   https://sol4.at
+Template:     generatepress
+Version:      1.0.0
+Requires PHP: 7.4
+Text Domain:  generatepress-child
+*/
+
+/* Eigene Styles hier. GeneratePress bindet diese Datei automatisch ein. */
