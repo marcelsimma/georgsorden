@@ -1,0 +1,6 @@
+https://www.georgsorden.eu/wp-content/uploads/2023/04/Manifesto-04-2023_DE.pdf	403 text/html; charset=iso-8859-1 curl: (56) The requested URL returned error: 403
+https://www.georgsorden.eu/wp-content/uploads/2026/04/Ordensgebet-OrderPrayer.pdf	403 text/html; charset=iso-8859-1 curl: (56) The requested URL returned error: 403
+https://www.georgsorden.eu/wp-content/uploads/2026/09/Menue-Hotelinfo-Seehotel-Rust.pdf	403 text/html; charset=iso-8859-1 curl: (56) The requested URL returned error: 403
+https://www.georgsorden.eu/wp-content/uploads/2026/10/Einladung-Benefizkonzert-Weihnachtsfeier-SGO_2026.pdf	403 text/html; charset=iso-8859-1 curl: (56) The requested URL returned error: 403
+https://www.georgsorden.eu/wp-content/uploads/2026/11/Einladung-Neujahrsempfang-22-01-2027.pdf	403 text/html; charset=iso-8859-1 curl: (56) The requested URL returned error: 403
+https://www.georgsorden.eu/wp-content/uploads/2026/11/Gibraltar-2027-DE.pdf	403 text/html; charset=iso-8859-1 curl: (56) The requested URL returned error: 403
